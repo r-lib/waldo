@@ -60,6 +60,30 @@
       `old`: NA  
       `new`: "NA"
 
+# picks quote character based on string contents
+
+    Code
+      compare("<SQL> ANALYZE TABLE \"schema\".\"tbl\" COMPUTE STATISTICS", "<SQL> ",
+        x_arg = "actual", y_arg = "expected")
+    Output
+      `actual`:   '<SQL> ANALYZE TABLE "schema"."tbl" COMPUTE STATISTICS'
+      `expected`: "<SQL> "                                               
+    Code
+      compare("a 'b' c", "a 'd' c")
+    Output
+      `old`: "a 'b' c"
+      `new`: "a 'd' c"
+    Code
+      compare("a \"b\" 'c'", "a \"b\" \"d\" 'c'")
+    Output
+      `old`: "a \"b\" 'c'"    
+      `new`: 'a "b" "d" \'c\''
+    Code
+      compare(c("a", "b \"c\""), c("a", "b \"d\""))
+    Output
+      `old`: "a" 'b "c"'
+      `new`: "a" 'b "d"'
+
 # multiline comparison
 
     Code

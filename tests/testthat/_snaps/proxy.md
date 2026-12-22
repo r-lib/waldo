@@ -11,7 +11,7 @@
       compare(x1a, x2)
     Output
       lines(as.character(old)) vs lines(as.character(new))
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+        '<?xml version="1.0" encoding="UTF-8"?>'
       - "<a>1</a>"
       + "<a>2</a>"
         ""
