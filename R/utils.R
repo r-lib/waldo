@@ -102,6 +102,9 @@ short_val <- function(x) {
 }
 
 attrs <- function(x, ignore) {
+  if (typeof(x) == "char") {
+    return(NULL)
+  }
   out <- attributes(x)
   names <- setdiff(names2(out), ignore)
 

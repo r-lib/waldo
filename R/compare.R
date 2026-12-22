@@ -194,8 +194,8 @@ compare_structure <- function(
 
   opts <- merge_lists(
     opts,
-    attr(x, "waldo_opts"),
-    attr(y, "waldo_opts"),
+    if (typeof(x) != "char") attr(x, "waldo_opts"),
+    if (typeof(y) != "char") attr(y, "waldo_opts"),
     opts[opts$user_specified]
   )
 
