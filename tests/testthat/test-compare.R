@@ -457,15 +457,23 @@ test_that("can compare classed environments", {
 })
 
 test_that("can compare CHARSXP", {
+  # CHARSXPs can crash RStudio. Because this test is skipped interactively,
+  # don't use snapshots: they'd be dropped when regenerated interactively.
   skip_if(interactive())
 
   char1 <- readRDS(test_path("charsxp-1.rds"))
   char2 <- readRDS(test_path("charsxp-2.rds"))
 
-  expect_snapshot({
-    compare(char1, char2)
-    compare(char1, "foo")
-  })
+  expect_equal(
+    compare(char1, char2),
+    new_compare("`old` is CHARSXP: foo\n`new` is CHARSXP: bar")
+  )
+  expect_equal(
+    compare(char1, "foo"),
+    new_compare(
+      "`old` is an internal string\n`new` is a character vector ('foo')"
+    )
+  )
 })
 
 test_that("differences in DOTSXP are ignored", {
