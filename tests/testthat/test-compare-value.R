@@ -27,6 +27,20 @@ test_that("NA and 'NA' compare differently", {
   expect_snapshot(compare(NA_character_, "NA"))
 })
 
+test_that("picks quote character based on string contents", {
+  expect_snapshot({
+    compare(
+      '<SQL> ANALYZE TABLE "schema"."tbl" COMPUTE STATISTICS',
+      '<SQL> ',
+      x_arg = "actual",
+      y_arg = "expected"
+    )
+    compare("a 'b' c", "a 'd' c")
+    compare('a "b" \'c\'', 'a "b" "d" \'c\'')
+    compare(c('a', 'b "c"'), c('a', 'b "d"'))
+  })
+})
+
 test_that("multiline comparison", {
   expect_snapshot({
     compare_character("A\nthe apple is red\nC\n", "A\nthe apple was red\nC\n")

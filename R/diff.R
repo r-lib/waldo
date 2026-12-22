@@ -107,8 +107,8 @@ diff_element <- function(
   # Must quote before comparison to ensure that "NA" and NA_character
   # have different representation
   if (!is.null(quote)) {
-    x <- encodeString(unclass(x), quote = quote)
-    y <- encodeString(unclass(y), quote = quote)
+    x <- encode_string(unclass(x), quote = quote)
+    y <- encode_string(unclass(y), quote = quote)
   }
 
   diff <- ses_shortest(x, y)
@@ -295,4 +295,29 @@ label_idx <- function(idx) {
 
 last <- function(x) {
   x[[length(x)]]
+}
+
+encode_string <- function(x, quote = "\"") {
+  if (!identical(quote, "\"")) {
+    return(encodeString(x, quote = quote))
+  }
+
+  has_double <- grepl('"', x, fixed = TRUE, useBytes = TRUE)
+  if (!any(has_double)) {
+    return(encodeString(x, quote = "\""))
+  }
+
+  has_single <- grepl("'", x, fixed = TRUE, useBytes = TRUE)
+  use_single <- has_double & !has_single
+
+  both <- has_double & has_single
+  if (any(both)) {
+    n_double <- lengths(gregexpr('"', x[both], fixed = TRUE, useBytes = TRUE))
+    n_single <- lengths(gregexpr("'", x[both], fixed = TRUE, useBytes = TRUE))
+    use_single[both] <- n_double > n_single
+  }
+
+  x[!use_single] <- encodeString(x[!use_single], quote = "\"")
+  x[use_single] <- encodeString(x[use_single], quote = "'")
+  x
 }
