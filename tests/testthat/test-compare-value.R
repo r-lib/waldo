@@ -197,6 +197,17 @@ test_that("can compare complex numbers", {
   })
 })
 
+test_that("can compare complex numbers in structures that do not have Re() methods (#227)", {
+  # Must be in the global environment for waldo's calls to Re() to find it
+  local_bindings(
+    Complex.foo = function(z) stop(.Generic, " is not supported on foos"),
+    .env = globalenv()
+  )
+  expect_snapshot({
+    compare(structure(1 + 1i, class = "foo"), structure(2 + 1i, class = "foo"))
+  })
+})
+
 test_that("logical comparisons minimise extraneous diffs", {
   x1 <- x2 <- rep(TRUE, 50)
   x2[c(1, 25, 50)] <- FALSE
